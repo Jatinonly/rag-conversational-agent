@@ -1,52 +1,252 @@
 [
   {
     "question": "What is JWT authentication and how does the server use a JWT?",
-    "document_id": "66e2b41b-5f3e-4315-9d56-e98f667572a4",
+    "document_id": "synthetic-8vQJHPF61FmGDc",
     "expected_pages": [1]
   },
   {
     "question": "What is the purpose of a refresh token?",
-    "document_id": "66e2b41b-5f3e-4315-9d56-e98f667572a4",
+    "document_id": "synthetic-8vQJHPF61FmGDc",
     "expected_pages": [1]
   },
   {
     "question": "What are the common HTTP methods used by REST APIs?",
-    "document_id": "66e2b41b-5f3e-4315-9d56-e98f667572a4",
+    "document_id": "synthetic-8vQJHPF61FmGDc",
     "expected_pages": [1]
   },
   {
     "question": "How do database indexes improve query performance?",
-    "document_id": "66e2b41b-5f3e-4315-9d56-e98f667572a4",
+    "document_id": "synthetic-8vQJHPF61FmGDc",
     "expected_pages": [2]
   },
   {
     "question": "What is PostgreSQL and what are foreign keys used for?",
-    "document_id": "66e2b41b-5f3e-4315-9d56-e98f667572a4",
+    "document_id": "synthetic-8vQJHPF61FmGDc",
     "expected_pages": [2]
   },
   {
     "question": "What is MongoDB and how does it differ from a relational database?",
-    "document_id": "66e2b41b-5f3e-4315-9d56-e98f667572a4",
+    "document_id": "synthetic-8vQJHPF61FmGDc",
     "expected_pages": [2]
   },
   {
     "question": "What features does FastAPI provide for building APIs?",
-    "document_id": "66e2b41b-5f3e-4315-9d56-e98f667572a4",
+    "document_id": "synthetic-8vQJHPF61FmGDc",
     "expected_pages": [3]
   },
   {
     "question": "What is the difference between weather and climate?",
-    "document_id": "66e2b41b-5f3e-4315-9d56-e98f667572a4",
+    "document_id": "synthetic-8vQJHPF61FmGDc",
     "expected_pages": [3]
   },
   {
     "question": "What are the eight recognized planets in the Solar System?",
-    "document_id": "66e2b41b-5f3e-4315-9d56-e98f667572a4",
+    "document_id": "synthetic-8vQJHPF61FmGDc",
     "expected_pages": [3]
   },
   {
     "question": "What is Docker and what is the purpose of Docker Compose?",
-    "document_id": "66e2b41b-5f3e-4315-9d56-e98f667572a4",
+    "document_id": "synthetic-8vQJHPF61FmGDc",
     "expected_pages": [4]
+  },
+  {
+    "question": "What does a text embedding represent in a retrieval system?",
+    "document_id": "synthetic-l6ILR5Vq6oJWan",
+    "expected_pages": [7]
+  },
+  {
+    "question": "How does cosine similarity compare two document embeddings?",
+    "document_id": "synthetic-l6ILR5Vq6oJWan",
+    "expected_pages": [2]
+  },
+  {
+    "question": "Why are long documents split into smaller chunks before indexing?",
+    "document_id": "synthetic-l6ILR5Vq6oJWan",
+    "expected_pages": [10]
+  },
+  {
+    "question": "What is the purpose of overlapping adjacent chunks?",
+    "document_id": "synthetic-l6ILR5Vq6oJWan",
+    "expected_pages": [3]
+  },
+  {
+    "question": "How does BM25 use term frequency and document length?",
+    "document_id": "synthetic-l6ILR5Vq6oJWan",
+    "expected_pages": [4]
+  },
+  {
+    "question": "Why combine keyword search with semantic search?",
+    "document_id": "synthetic-l6ILR5Vq6oJWan",
+    "expected_pages": [5]
+  },
+  {
+    "question": "How does reciprocal rank fusion combine two ranked lists?",
+    "document_id": "synthetic-l6ILR5Vq6oJWan",
+    "expected_pages": [6]
+  },
+  {
+    "question": "What does a cross-encoder do when reranking retrieved chunks?",
+    "document_id": "synthetic-l6ILR5Vq6oJWan",
+    "expected_pages": [9]
+  },
+  {
+    "question": "How can metadata filters limit search to a selected document?",
+    "document_id": "synthetic-l6ILR5Vq6oJWan",
+    "expected_pages": [8]
+  },
+  {
+    "question": "What does Recall@3 measure when a question has one expected page?",
+    "document_id": "synthetic-l6ILR5Vq6oJWan",
+    "expected_pages": [1]
+  },
+  {
+    "question": "How does an HTTP PUT request differ from a PATCH request?",
+    "document_id": "synthetic-ZRqKQeZgg3gIZF",
+    "expected_pages": [3]
+  },
+  {
+    "question": "How does cursor-based pagination keep track of the next page?",
+    "document_id": "synthetic-ZRqKQeZgg3gIZF",
+    "expected_pages": [8]
+  },
+  {
+    "question": "When should an API return HTTP 429?",
+    "document_id": "synthetic-ZRqKQeZgg3gIZF",
+    "expected_pages": [1]
+  },
+  {
+    "question": "How can an idempotency key prevent duplicate orders?",
+    "document_id": "synthetic-ZRqKQeZgg3gIZF",
+    "expected_pages": [5]
+  },
+  {
+    "question": "What information does the Content-Type header convey?",
+    "document_id": "synthetic-ZRqKQeZgg3gIZF",
+    "expected_pages": [7]
+  },
+  {
+    "question": "Why might an API validate request bodies before writing to its database?",
+    "document_id": "synthetic-ZRqKQeZgg3gIZF",
+    "expected_pages": [6]
+  },
+  {
+    "question": "How can an API signal that a requested resource no longer exists?",
+    "document_id": "synthetic-ZRqKQeZgg3gIZF",
+    "expected_pages": [10]
+  },
+  {
+    "question": "What does an ETag allow a client to check?",
+    "document_id": "synthetic-ZRqKQeZgg3gIZF",
+    "expected_pages": [9]
+  },
+  {
+    "question": "How can a server communicate the expected wait before a retry?",
+    "document_id": "synthetic-ZRqKQeZgg3gIZF",
+    "expected_pages": [2]
+  },
+  {
+    "question": "How does an OpenAPI schema describe the responses an endpoint can return?",
+    "document_id": "synthetic-ZRqKQeZgg3gIZF",
+    "expected_pages": [4]
+  },
+  {
+    "question": "What can a composite index do for a query that filters by multiple columns?",
+    "document_id": "synthetic-vuu5Ji3KfQAKjI",
+    "expected_pages": [5]
+  },
+  {
+    "question": "Why might a database choose a sequential scan for a query?",
+    "document_id": "synthetic-vuu5Ji3KfQAKjI",
+    "expected_pages": [4]
+  },
+  {
+    "question": "What does a database transaction guarantee about partial updates?",
+    "document_id": "synthetic-vuu5Ji3KfQAKjI",
+    "expected_pages": [8]
+  },
+  {
+    "question": "How does a UNIQUE constraint differ from a primary key?",
+    "document_id": "synthetic-vuu5Ji3KfQAKjI",
+    "expected_pages": [2]
+  },
+  {
+    "question": "What does a LEFT JOIN return for a row without a match?",
+    "document_id": "synthetic-vuu5Ji3KfQAKjI",
+    "expected_pages": [3]
+  },
+  {
+    "question": "When would an application use a read replica?",
+    "document_id": "synthetic-vuu5Ji3KfQAKjI",
+    "expected_pages": [10]
+  },
+  {
+    "question": "How does optimistic locking detect concurrent changes?",
+    "document_id": "synthetic-vuu5Ji3KfQAKjI",
+    "expected_pages": [1]
+  },
+  {
+    "question": "What is the purpose of a database connection pool?",
+    "document_id": "synthetic-vuu5Ji3KfQAKjI",
+    "expected_pages": [7]
+  },
+  {
+    "question": "How does an execution plan help diagnose a slow query?",
+    "document_id": "synthetic-vuu5Ji3KfQAKjI",
+    "expected_pages": [9]
+  },
+  {
+    "question": "Why might a database use a materialized view for a reporting query?",
+    "document_id": "synthetic-vuu5Ji3KfQAKjI",
+    "expected_pages": [6]
+  },
+  {
+    "question": "What does a Docker volume preserve when a container is removed?",
+    "document_id": "synthetic-hfhykIDbKBOUIO",
+    "expected_pages": [4]
+  },
+  {
+    "question": "How does a multi-stage Docker build reduce the size of an image?",
+    "document_id": "synthetic-hfhykIDbKBOUIO",
+    "expected_pages": [3]
+  },
+  {
+    "question": "What is the difference between a container image and a running container?",
+    "document_id": "synthetic-hfhykIDbKBOUIO",
+    "expected_pages": [8]
+  },
+  {
+    "question": "How does a health check help determine whether a service is ready?",
+    "document_id": "synthetic-hfhykIDbKBOUIO",
+    "expected_pages": [1]
+  },
+  {
+    "question": "How can a reverse proxy route requests to different backend services?",
+    "document_id": "synthetic-hfhykIDbKBOUIO",
+    "expected_pages": [10]
+  },
+  {
+    "question": "Why might an application use a queue for background jobs?",
+    "document_id": "synthetic-hfhykIDbKBOUIO",
+    "expected_pages": [7]
+  },
+  {
+    "question": "What happens when a message reaches a dead-letter queue?",
+    "document_id": "synthetic-hfhykIDbKBOUIO",
+    "expected_pages": [9]
+  },
+  {
+    "question": "How does exponential backoff change the timing of successive retries?",
+    "document_id": "synthetic-hfhykIDbKBOUIO",
+    "expected_pages": [6]
+  },
+  {
+    "question": "Why attach a correlation ID to requests across services?",
+    "document_id": "synthetic-hfhykIDbKBOUIO",
+    "expected_pages": [2]
+  },
+  {
+    "question": "What can a readiness probe tell a load balancer about an application instance?",
+    "document_id": "synthetic-hfhykIDbKBOUIO",
+    "expected_pages": [5]
   }
 ]
