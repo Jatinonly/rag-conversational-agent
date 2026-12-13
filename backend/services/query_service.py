@@ -1,8 +1,9 @@
 import json
+from collections.abc import Iterator
 
 from conversation_rewriter import rewrite_conversation_query
 from database import Conversation, Message, SessionLocal
-from llm import generate_answer
+from llm import generate_answer_stream
 from logging_config import logger
 from prompt import build_rag_prompt
 from schemas import QueryRequest
@@ -10,7 +11,11 @@ from services import retriever_service
 from services.cache_service import cache_get, cache_set, make_cache_key
 
 
-def query_document(request: QueryRequest) -> dict:
+def _stream_event(event: dict) -> str:
+    return f"data: {json.dumps(event)}\n\n"
+
+
+def query_document(request: QueryRequest) -> Iterator[str]:
     logger.info(
         "Query received | conversation_id=%s | document_id=%s | question=%s",
         request.conversation_id,
@@ -21,7 +26,10 @@ def query_document(request: QueryRequest) -> dict:
     active_retriever = retriever_service.get_retriever()
     if active_retriever is None:
         logger.warning("Query failed because no documents are available")
-        return {"error": "No document has been uploaded yet."}
+        yield _stream_event(
+            {"type": "error", "message": "No document has been uploaded yet."}
+        )
+        return
 
     cache_key = make_cache_key(
         request.conversation_id,
@@ -33,13 +41,18 @@ def query_document(request: QueryRequest) -> dict:
     if cached:
         try:
             data = json.loads(cached)
+            cached_answer = data["answer"]
+            sources = data["sources"]
             logger.info("Cache hit")
-            return {
-                "question": request.question,
-                "answer": data["answer"],
-                "sources": data["sources"],
-                "cached": True,
-            }
+            yield _stream_event({"type": "chunk", "content": cached_answer})
+            yield _stream_event(
+                {
+                    "type": "done",
+                    "sources": sources,
+                    "cached": True,
+                }
+            )
+            return
         except (json.JSONDecodeError, KeyError, TypeError):
             logger.warning("Invalid cache entry, ignoring it")
 
@@ -52,7 +65,10 @@ def query_document(request: QueryRequest) -> dict:
                 "Conversation not found | conversation_id=%s",
                 request.conversation_id,
             )
-            return {"error": "Conversation not found."}
+            yield _stream_event(
+                {"type": "error", "message": "Conversation not found."}
+            )
+            return
 
         messages = (
             db.query(Message)
@@ -113,7 +129,11 @@ def query_document(request: QueryRequest) -> dict:
     logger.info("RAG prompt built")
     logger.info("Sending prompt to LLM")
 
-    answer = generate_answer(prompt)
+    answer_parts = []
+    for chunk in generate_answer_stream(prompt):
+        answer_parts.append(chunk)
+        yield _stream_event({"type": "chunk", "content": chunk})
+    answer = "".join(answer_parts).strip()
     logger.info("LLM response generated")
 
     # Database Update
@@ -157,9 +177,10 @@ def query_document(request: QueryRequest) -> dict:
         len(sources),
     )
 
-    return {
-        "question": request.question,
-        "answer": answer,
-        "sources": sources,
-        "cached": False,
-    }
+    yield _stream_event(
+        {
+            "type": "done",
+            "sources": sources,
+            "cached": False,
+        }
+    )

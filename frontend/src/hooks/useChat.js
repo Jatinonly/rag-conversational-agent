@@ -62,6 +62,18 @@ export function useChat({ activeConversationId, onFirstMessage }) {
     setMessages((prev) => [...prev, userMsg])
     setIsQuerying(true)
     setError(null)
+    const assistantId = `assistant-${Date.now()}`
+    setMessages((prev) => [
+      ...prev,
+      {
+        id: assistantId,
+        role: 'assistant',
+        content: '',
+        sources: [],
+        cached: false,
+        timestamp: new Date().toISOString(),
+      },
+    ])
 
     if (isFirstMsg && onFirstMessage) {
       const snippet = cleanQuestion.length > 28 ? cleanQuestion.slice(0, 28) + '...' : cleanQuestion
@@ -73,20 +85,27 @@ export function useChat({ activeConversationId, onFirstMessage }) {
         conversation_id: activeConversationId,
         question: cleanQuestion,
         document_id: documentId || null,
+        onChunk: (chunk) => {
+          setMessages((prev) => prev.map((message) => (
+            message.id === assistantId
+              ? { ...message, content: message.content + chunk }
+              : message
+          )))
+        },
       })
 
-      const assistantMsg = {
-        id: `assistant-${Date.now()}`,
-        role: 'assistant',
-        content: res.answer,
-        sources: Array.isArray(res.sources) ? res.sources : [],
-        cached: Boolean(res.cached),
-        timestamp: new Date().toISOString(),
-      }
-
-      setMessages((prev) => [...prev, assistantMsg])
+      setMessages((prev) => prev.map((message) => (
+        message.id === assistantId
+          ? {
+              ...message,
+              sources: Array.isArray(res.sources) ? res.sources : [],
+              cached: Boolean(res.cached),
+            }
+          : message
+      )))
       return true
     } catch (err) {
+      setMessages((prev) => prev.filter((message) => message.id !== assistantId))
       setError(err.message || 'Failed to retrieve answer')
       return false
     } finally {
@@ -103,4 +122,3 @@ export function useChat({ activeConversationId, onFirstMessage }) {
     sendMessage,
   }
 }
-

@@ -451,15 +451,16 @@ Example request:
 }
 ```
 
-Example response:
+The endpoint streams Server-Sent Events. Each `data:` payload is a JSON object:
 
-```json
-{
-  "question": "What is JWT?",
-  "answer": "JWT is ...",
-  "cached": false
-}
+```text
+data: {"type":"chunk","content":"JWT is "}
+data: {"type":"chunk","content":"..."}
+data: {"type":"done","sources":[...],"cached":false}
 ```
+
+`chunk` events contain answer text as it is generated. The final `done` event
+contains the retrieved sources and whether the answer came from cache.
 
 ---
 

@@ -1,4 +1,5 @@
 import os
+from collections.abc import Iterator
 
 from dotenv import load_dotenv
 from google import genai
@@ -24,6 +25,26 @@ def generate_answer(prompt, system=None, model=ANSWER_MODEL, max_tokens=2048):
     )
 
     return (response.text or "").strip()
+
+
+def generate_answer_stream(
+    prompt,
+    system=None,
+    model=ANSWER_MODEL,
+    max_tokens=2048,
+) -> Iterator[str]:
+    config = {"max_output_tokens": max_tokens, "temperature": 0.2}
+
+    if system:
+        config["system_instruction"] = system
+
+    for chunk in client.models.generate_content_stream(
+        model=model,
+        contents=prompt,
+        config=config,
+    ):
+        if chunk.text:
+            yield chunk.text
 
 
 def generate_helper(prompt):
