@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react'
 import { Upload, FileUp, Loader2, CheckCircle2, AlertCircle } from 'lucide-react'
 import { Button } from '../ui/button'
+import { DOCUMENT_EXTENSIONS } from '../../api/documents'
 
 export function UploadDocument({ onUpload, isUploading, uploadResult, error, onClearResult }) {
   const fileInputRef = useRef(null)
@@ -25,9 +26,9 @@ export function UploadDocument({ onUpload, isUploading, uploadResult, error, onC
         type="file"
         ref={fileInputRef}
         onChange={handleFileChange}
-        accept=".pdf,application/pdf"
+        accept={DOCUMENT_EXTENSIONS.join(',')}
         className="hidden"
-        id="pdf-upload-input"
+        id="document-upload-input"
         disabled={isUploading}
       />
 
@@ -41,12 +42,12 @@ export function UploadDocument({ onUpload, isUploading, uploadResult, error, onC
         {isUploading ? (
           <>
             <Loader2 className="h-3.5 w-3.5 animate-spin text-slate-600" />
-            <span>Processing PDF & Chunks...</span>
+            <span>Processing document...</span>
           </>
         ) : (
           <>
             <Upload className="h-3.5 w-3.5 text-slate-600" />
-            <span>Upload PDF Document</span>
+            <span>Upload Document</span>
           </>
         )}
       </Button>

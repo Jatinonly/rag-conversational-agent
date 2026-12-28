@@ -1,5 +1,7 @@
 import { apiClient } from './client'
 
+export const DOCUMENT_EXTENSIONS = ['.pdf', '.docx', '.pptx', '.csv', '.xlsx', '.html', '.png', '.jpg', '.jpeg', '.txt']
+
 /**
  * Fetch list of all uploaded documents.
  * Backend route: GET /documents
@@ -11,7 +13,7 @@ export async function getDocuments() {
 }
 
 /**
- * Upload a PDF document.
+ * Upload a document.
  * Backend route: POST /documents/upload
  * Accepts multipart/form-data with file field
  * Returns: { filename: string, document_id: string, chunks: number, total_chunks: number }

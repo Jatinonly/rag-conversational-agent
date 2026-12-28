@@ -81,7 +81,7 @@ export function ChatInput({ onSendMessage, isQuerying, selectedDoc, hasDocuments
             placeholder={
               hasDocuments
                 ? 'Ask a question about your documents...'
-                : 'Upload a PDF document first to ask questions...'
+                : 'Upload a document first to ask questions...'
             }
             disabled={isQuerying}
             className="min-h-[46px] max-h-40 py-3 pr-12 text-sm leading-relaxed rounded-xl border-slate-200 bg-slate-50/50 focus:bg-white transition-colors"

@@ -46,7 +46,7 @@ export function DocumentList({
           <FolderOpen className="h-6 w-6 text-slate-400 mx-auto mb-1.5" />
           <p className="text-xs font-medium text-slate-600">No documents yet</p>
           <p className="text-[11px] text-slate-400 mt-0.5">
-            Upload a PDF above to start indexing chunks.
+            Upload a document above to start indexing chunks.
           </p>
         </div>
       ) : (

@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
-import { getDocuments, uploadDocument, deleteDocument } from '../api/documents'
+import { DOCUMENT_EXTENSIONS, getDocuments, uploadDocument, deleteDocument } from '../api/documents'
 
 export function useDocuments() {
   const [documents, setDocuments] = useState([])
@@ -32,8 +32,8 @@ export function useDocuments() {
       return null
     }
 
-    if (!file.name.toLowerCase().endsWith('.pdf')) {
-      setError('Only PDF documents are supported.')
+    if (!DOCUMENT_EXTENSIONS.some((extension) => file.name.toLowerCase().endsWith(extension))) {
+      setError(`Supported file extensions are ${DOCUMENT_EXTENSIONS.join(', ')}.`)
       return null
     }
 

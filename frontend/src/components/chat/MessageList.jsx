@@ -28,7 +28,7 @@ export function MessageList({
               RAG Conversational Assistant
             </h2>
             <p className="text-xs text-slate-500 leading-relaxed">
-              Ask questions grounded strictly in your uploaded PDF documents. The
+              Ask questions grounded strictly in your uploaded documents. The
               system uses semantic embeddings, BM25 retrieval, and cross-encoder
               reranking to extract precise answers.
             </p>
@@ -40,7 +40,7 @@ export function MessageList({
               <div>
                 <p className="font-semibold">No documents uploaded yet</p>
                 <p className="text-[11px] text-amber-700 mt-0.5">
-                  Upload a PDF using the sidebar to enable retrieval and answering.
+                  Upload a document using the sidebar to enable retrieval and answering.
                 </p>
               </div>
             </div>

@@ -1,7 +1,8 @@
 fastapi==0.141.1
 uvicorn==0.54.0
 python-multipart
-PyMuPDF
+langchain-docling[local]==3.0.0
+docling==2.159.2
 sentence-transformers
 faiss-cpu
 transformers

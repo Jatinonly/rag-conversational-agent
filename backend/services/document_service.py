@@ -1,20 +1,15 @@
 from pathlib import Path
 from uuid import uuid4
 
-from chunker import chunk_document
 from database import Chunk, Document, SessionLocal
+from document_loader import load_document
 from logging_config import logger
-from pdf_parser import extract_pages_from_pdf
 from services import retriever_service
 from services.cache_service import clear_answer_cache
 from vector_store import save_index
 
 UPLOAD_DIR = Path("uploads")  # backend/uploads
 UPLOAD_DIR.mkdir(exist_ok=True)  # if uploads folder not present then create it.
-
-
-class NoExtractableTextError(ValueError):
-    pass
 
 
 def upload_document(filename: str, file_bytes: bytes) -> dict:
@@ -31,31 +26,17 @@ def upload_document(filename: str, file_bytes: bytes) -> dict:
         len(file_bytes),
     )
 
-    pages = extract_pages_from_pdf(file_bytes)
-    logger.info(
-        "PDF extraction completed | document_id=%s | pages=%d",
-        document_id,
-        len(pages),
-    )
-
-    chunks = chunk_document(
-        pages=pages,
-        file_name=filename,
-        document_id=document_id,
-        chunk_size=800,
-        overlap=150,
-    )
+    chunks = load_document(filename, file_bytes)
+    for chunk in chunks:
+        chunk.update(filename=filename, document_id=document_id)  #adding new details to every chunk
     logger.info(
         "Document chunking completed | document_id=%s | chunks=%d",
         document_id,
         len(chunks),
     )
 
-    if not chunks:
-        raise NoExtractableTextError("The PDF contains no extractable text.")
-    
     # if user uploads 2 same named file
-    file_path = UPLOAD_DIR / f"{document_id}_{filename}"
+    file_path = UPLOAD_DIR / f"{document_id}_{Path(filename).name}"
     file_path.write_bytes(file_bytes)
     
     logger.info(

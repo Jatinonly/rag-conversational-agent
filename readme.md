@@ -1,6 +1,6 @@
 # RAG Conversational Agent
 
-A context-aware Retrieval-Augmented Generation (RAG) conversational agent that allows users to upload PDF documents and ask questions about their content.
+A context-aware Retrieval-Augmented Generation (RAG) conversational agent that allows users to upload documents and ask questions about their content.
 
 The system combines semantic search, keyword-based retrieval, hybrid retrieval, reranking, conversational query rewriting, persistent conversation history, and Redis caching to provide grounded answers from uploaded documents.
 
@@ -24,8 +24,8 @@ The system combines semantic search, keyword-based retrieval, hybrid retrieval, 
 
 ## 🚀 Features
 
-- 📄 PDF document upload and parsing
-- ✂️ Section-aware + fixed-size text chunking
+- 📄 Multi-format document upload and extraction
+- ✂️ Structure-aware, token-aware chunking with Docling
 - 🧠 Semantic embeddings using Sentence Transformers
 - 🔎 Dense retrieval using FAISS
 - 🔤 Keyword retrieval using BM25
@@ -63,8 +63,8 @@ The system combines semantic search, keyword-based retrieval, hybrid retrieval, 
               │                │                │
               ▼                ▼                ▼
        ┌────────────┐   ┌─────────────┐   ┌────────────┐
-       │ PDF Parser │   │Conversation │   │   Redis    │
-       │  PyMuPDF   │   │   Storage   │   │   Cache    │
+       │  Document  │   │Conversation │   │   Redis    │
+       │   Loader   │   │   Storage   │   │   Cache    │
        └─────┬──────┘   │   SQLite    │   └────────────┘
              │          └─────────────┘
              ▼
@@ -122,16 +122,10 @@ The system combines semantic search, keyword-based retrieval, hybrid retrieval, 
 The main document-question answering flow is:
 
 ```text
-PDF
+Uploaded Document
  │
  ▼
-PDF Parsing
- │
- ▼
-Section-aware Chunking
- │
- ▼
-Fixed-size Chunks + Overlap
+Docling Extraction and Hybrid Chunking
  │
  ▼
 Sentence Transformer Embeddings
@@ -234,24 +228,13 @@ The frontend will normally be available at `http://localhost:5173`.
 
 ### Document Processing
 
-**PDF Parsing**
+**Document Loading**
 
-PyMuPDF is used to extract text page-by-page from uploaded PDFs.
+LangChain’s `DoclingLoader` loads PDF, DOCX, PPTX, CSV, XLSX, HTML, PNG, JPG, JPEG, and TXT uploads. The first PDF or image conversion may download local layout, table, and OCR models.
 
 **Chunking**
 
-Documents are divided into smaller chunks using:
-
-- Section-aware splitting
-- Fixed-size chunking
-- Chunk overlap
-
-Current chunk configuration:
-
-```text
-Chunk size: 800 characters
-Overlap:    150 characters
-```
+Docling’s `HybridChunker` uses document structure and the embedding model’s tokenizer. It reserves room for special tokens within the model’s input limit. Citations use the first source page, slide, or sheet reported in each chunk’s provenance. Documents without page provenance use page 1.
 
 ### Embeddings
 
@@ -368,7 +351,7 @@ python -m pytest tests/
 |---|---|
 | Python | Backend language |
 | FastAPI | REST API |
-| PyMuPDF | PDF parsing |
+| LangChain Docling | Document loading, OCR, and hybrid chunking |
 | Sentence Transformers | Text embeddings |
 | FAISS | Dense vector retrieval |
 | BM25 | Sparse retrieval |
@@ -405,7 +388,7 @@ python -m pytest tests/
 ```http
 POST /documents/upload
 ```
-Upload a PDF document.
+Upload a supported document in the multipart `file` field. Unsupported extensions return HTTP 415. Empty files and failed conversions return HTTP 422.
 
 ```http
 GET /documents
